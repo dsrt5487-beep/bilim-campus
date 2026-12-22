@@ -1,1 +1,73 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilim Campus</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#edf3fc;color:#17365d}
+header{background:#123d70;color:white;padding:22px;text-align:center}
+header h1{margin:5px}
+main{max-width:450px;margin:45px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 25px #0001}
+h2{text-align:center}
+p{text-align:center;color:#78889c}
+label{display:block;margin:17px 0 7px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ccd6e5;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:9px;background:#1555a0;color:white;font-size:17px;font-weight:bold}
+footer{text-align:center;color:#78889c;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 BILIM CAMPUS</h1>
+<p style="color:white">International Education Platform</p>
+</header>
+<main>
+<div class="panel">
+<h2>Xush kelibsiz!</h2>
+<p>Kelajagingiz sari birinchi qadam</p>
+
+<label>Tilni tanlang</label>
+<select id="lang" onchange="language()">
+<option value="uz">🇺🇿 O‘zbek</option>
+<option value="en">🇬🇧 English</option>
+<option value="ru">🇷🇺 Русский</option>
+</select>
+
+<label>Foydalanuvchi turi</label>
+<select id="role">
+<option>🎓 Talaba</option>
+<option>👨‍🏫 O‘qituvchi</option>
+<option>🏛️ Administrator</option>
+</select>
+
+<label>Login</label>
+<input id="login" placeholder="Loginingizni kiriting">
+
+<label>Parol</label>
+<input id="password" type="password" placeholder="Parolingizni kiriting">
+
+<button onclick="loginUser()">Tizimga kirish</button>
+</div>
+</main>
+<footer>© 2026 Bilim Campus</footer>
+
+<script>
+function language(){
+const l=document.getElementById('lang').value;
+document.querySelector('h2').textContent=
+l==='uz'?'Xush kelibsiz!':l==='en'?'Welcome!':'Добро пожаловать!';
+}
+function loginUser(){
+const l=document.getElementById('login').value.trim();
+const p=document.getElementById('password').value;
+if(!l||!p){alert('Login va parolni kiriting!');return;}
+alert('Namoyish versiyasi. Haqiqiy kirish tizimi hali ulanmagan.');
+}
+</script>
+</body>
+</html>
+
