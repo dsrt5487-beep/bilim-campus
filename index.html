@@ -3,71 +3,110 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilim Campus</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#edf3fc;color:#17365d}
-header{background:#123d70;color:white;padding:22px;text-align:center}
-header h1{margin:5px}
-main{max-width:450px;margin:45px auto;padding:20px}
-.panel{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 25px #0001}
-h2{text-align:center}
-p{text-align:center;color:#78889c}
-label{display:block;margin:17px 0 7px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ccd6e5;border-radius:9px;font-size:16px}
-button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:9px;background:#1555a0;color:white;font-size:17px;font-weight:bold}
-footer{text-align:center;color:#78889c;font-size:13px}
+body{margin:0;background:#eef3fa;color:#18365c}
+header{background:#123d70;color:white;padding:20px}
+header h2{margin:0}
+main{max-width:600px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 15px #0001}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd6e5;border-radius:8px}
+button{padding:13px;background:#1555a0;color:white;border:0;border-radius:8px;width:100%;font-weight:bold;margin-top:10px}
+.item{padding:15px;background:#edf3fc;border-radius:10px;margin:10px 0}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small{color:#75849a}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎓 BILIM CAMPUS</h1>
-<p style="color:white">International Education Platform</p>
+<h2>🎓 BILIM CAMPUS</h2>
+<small style="color:white">International Education Platform</small>
 </header>
+
 <main>
-<div class="panel">
+
+<div class="card" id="loginPage">
 <h2>Xush kelibsiz!</h2>
-<p>Kelajagingiz sari birinchi qadam</p>
+<p>Talaba kabinetiga kirish</p>
 
-<label>Tilni tanlang</label>
-<select id="lang" onchange="language()">
-<option value="uz">🇺🇿 O‘zbek</option>
-<option value="en">🇬🇧 English</option>
-<option value="ru">🇷🇺 Русский</option>
-</select>
+<input id="username" placeholder="Login">
+<input id="password" type="password" placeholder="Parol">
 
-<label>Foydalanuvchi turi</label>
-<select id="role">
-<option>🎓 Talaba</option>
-<option>👨‍🏫 O‘qituvchi</option>
-<option>🏛️ Administrator</option>
-</select>
+<button onclick="login()">Kirish</button>
+<p id="error" style="color:red"></p>
+</div>
 
-<label>Login</label>
-<input id="login" placeholder="Loginingizni kiriting">
+<div id="dashboard" class="hidden">
 
-<label>Parol</label>
-<input id="password" type="password" placeholder="Parolingizni kiriting">
+<div class="card">
+<h2>Assalomu alaykum! 👋</h2>
+<p>Talaba kabinetiga xush kelibsiz.</p>
+<b>Talaba: Talaba 01</b>
+<p><small>Bilim Campus sinov profili</small></p>
+</div>
 
-<button onclick="loginUser()">Tizimga kirish</button>
+<h3>📚 Mening kabinetim</h3>
+
+<div class="grid">
+<div class="card">
+<h2>📊</h2>
+<b>Baholar</b>
+<p>Baholar bo‘limi</p>
+</div>
+<div class="card">
+<h2>📅</h2>
+<b>Jadval</b>
+<p>Dars jadvali</p>
+</div>
+<div class="card">
+<h2>📝</h2>
+<b>Vazifalar</b>
+<p>Topshiriqlar</p>
+</div>
+<div class="card">
+<h2>✅</h2>
+<b>Davomat</b>
+<p>Qatnashuv</p>
+</div>
+</div>
+
+<div class="card">
+<h3>📢 E'lonlar</h3>
+<div class="item">Bilim Campus platformasi ishga tushdi!</div>
+<div class="item">Yangi imkoniyatlar tez orada qo‘shiladi.</div>
+</div>
+
+<button onclick="logout()">Tizimdan chiqish</button>
+
 </div>
 </main>
-<footer>© 2026 Bilim Campus</footer>
 
 <script>
-function language(){
-const l=document.getElementById('lang').value;
-document.querySelector('h2').textContent=
-l==='uz'?'Xush kelibsiz!':l==='en'?'Welcome!':'Добро пожаловать!';
+function login(){
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+
+if(u==="talaba01" && p==="Bilim2026"){
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}else{
+document.getElementById("error").textContent="Login yoki parol noto‘g‘ri!";
 }
-function loginUser(){
-const l=document.getElementById('login').value.trim();
-const p=document.getElementById('password').value;
-if(!l||!p){alert('Login va parolni kiriting!');return;}
-alert('Namoyish versiyasi. Haqiqiy kirish tizimi hali ulanmagan.');
+}
+
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+document.getElementById("username").value="";
+document.getElementById("password").value="";
 }
 </script>
+
 </body>
 </html>
+
 
