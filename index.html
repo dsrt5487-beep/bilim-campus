@@ -1,112 +1,127 @@
 
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Campus</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#eef3fa;color:#18365c}
+body{margin:0;background:#eef3fa;color:#17365d}
 header{background:#123d70;color:white;padding:20px}
-header h2{margin:0}
-main{max-width:600px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 15px #0001}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd6e5;border-radius:8px}
-button{padding:13px;background:#1555a0;color:white;border:0;border-radius:8px;width:100%;font-weight:bold;margin-top:10px}
-.item{padding:15px;background:#edf3fc;border-radius:10px;margin:10px 0}
-.hidden{display:none}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:white;padding:22px;border-radius:16px;margin:15px 0;box-shadow:0 3px 15px #0001}
+input{width:100%;padding:14px;margin:10px 0;border:1px solid #ccd6e5;border-radius:9px}
+button{padding:13px;background:#1555a0;color:white;border:0;border-radius:9px;width:100%;font-weight:bold;margin-top:10px}
+.tile{background:#edf3fc;padding:20px;border-radius:12px;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-small{color:#75849a}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{padding:12px 5px;border-bottom:1px solid #ddd;text-align:left}
+.back{background:#687b91}
 </style>
 </head>
 <body>
 
 <header>
 <h2>🎓 BILIM CAMPUS</h2>
-<small style="color:white">International Education Platform</small>
+<p>International Education Platform</p>
 </header>
 
 <main>
-
-<div class="card" id="loginPage">
+<section id="loginPage" class="card">
 <h2>Xush kelibsiz!</h2>
 <p>Talaba kabinetiga kirish</p>
-
 <input id="username" placeholder="Login">
 <input id="password" type="password" placeholder="Parol">
-
 <button onclick="login()">Kirish</button>
-<p id="error" style="color:red"></p>
-</div>
+<p id="error"></p>
+</section>
 
-<div id="dashboard" class="hidden">
-
+<section id="dashboard" class="hidden">
 <div class="card">
 <h2>Assalomu alaykum! 👋</h2>
-<p>Talaba kabinetiga xush kelibsiz.</p>
-<b>Talaba: Talaba 01</b>
-<p><small>Bilim Campus sinov profili</small></p>
+<p>Talaba: Talaba 01</p>
+<p>Bilim Campus sinov profili</p>
 </div>
 
 <h3>📚 Mening kabinetim</h3>
-
 <div class="grid">
-<div class="card">
-<h2>📊</h2>
-<b>Baholar</b>
-<p>Baholar bo‘limi</p>
+<div class="tile" onclick="showPage('grades')">
+<h2>📊</h2><b>Baholar</b><p>Fanlar va natijalar</p>
 </div>
-<div class="card">
-<h2>📅</h2>
-<b>Jadval</b>
-<p>Dars jadvali</p>
+<div class="tile" onclick="showPage('schedule')">
+<h2>📅</h2><b>Jadval</b><p>Dars jadvali</p>
 </div>
-<div class="card">
-<h2>📝</h2>
-<b>Vazifalar</b>
-<p>Topshiriqlar</p>
+<div class="tile" onclick="showPage('tasks')">
+<h2>📝</h2><b>Vazifalar</b><p>Topshiriqlar</p>
 </div>
-<div class="card">
-<h2>✅</h2>
-<b>Davomat</b>
-<p>Qatnashuv</p>
+<div class="tile" onclick="showPage('attendance')">
+<h2>✅</h2><b>Davomat</b><p>Qatnashuv</p>
 </div>
 </div>
-
-<div class="card">
-<h3>📢 E'lonlar</h3>
-<div class="item">Bilim Campus platformasi ishga tushdi!</div>
-<div class="item">Yangi imkoniyatlar tez orada qo‘shiladi.</div>
-</div>
-
 <button onclick="logout()">Tizimdan chiqish</button>
+</section>
 
-</div>
+<section id="grades" class="card hidden">
+<h2>📊 Mening baholarim</h2>
+<table>
+<tr><th>Fan</th><th>Baho</th></tr>
+<tr><td>Matematika</td><td>5</td></tr>
+<tr><td>Ingliz tili</td><td>5</td></tr>
+<tr><td>Tarix</td><td>4</td></tr>
+<tr><td>Biologiya</td><td>5</td></tr>
+<tr><td>Informatika</td><td>5</td></tr>
+</table>
+<h3>O‘rtacha baho: 4.8</h3>
+<button class="back" onclick="showPage('dashboard')">← Orqaga</button>
+</section>
+
+<section id="schedule" class="card hidden">
+<h2>📅 Dars jadvali</h2>
+<p>Dars jadvali hozircha kiritilmagan.</p>
+<button class="back" onclick="showPage('dashboard')">← Orqaga</button>
+</section>
+
+<section id="tasks" class="card hidden">
+<h2>📝 Vazifalar</h2>
+<p>Hozircha yangi vazifa yo‘q.</p>
+<button class="back" onclick="showPage('dashboard')">← Orqaga</button>
+</section>
+
+<section id="attendance" class="card hidden">
+<h2>✅ Davomat</h2>
+<p>Davomat ma'lumotlari hozircha kiritilmagan.</p>
+<button class="back" onclick="showPage('dashboard')">← Orqaga</button>
+</section>
 </main>
 
 <script>
 function login(){
-let u=document.getElementById("username").value;
+let u=document.getElementById("username").value.trim();
 let p=document.getElementById("password").value;
-
 if(u==="talaba01" && p==="Bilim2026"){
-document.getElementById("loginPage").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
+showPage("dashboard");
 }else{
 document.getElementById("error").textContent="Login yoki parol noto‘g‘ri!";
 }
 }
-
+function showPage(id){
+["loginPage","dashboard","grades","schedule","tasks","attendance"]
+.forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
 function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("loginPage").classList.remove("hidden");
 document.getElementById("username").value="";
 document.getElementById("password").value="";
+showPage("loginPage");
 }
 </script>
-
 </body>
 </html>
+
+
+
 
 
