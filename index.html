@@ -4,413 +4,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b52">
 <title>Bilim Campus</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5fb;
+ color:#172b4d;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f6fc;
-  color: #17233d;
+header{
+ background:#104b82;
+ color:white;
+ padding:22px;
+ text-align:center;
 }
-
-header {
-  background: linear-gradient(120deg,#061443,#0c3888);
-  color: white;
-  padding: 25px;
-  text-align: center;
+.container{
+ max-width:600px;
+ margin:25px auto;
+ padding:15px;
 }
-
-header h1 {
-  font-size: 30px;
-  letter-spacing: 1px;
+.card{
+ background:white;
+ padding:22px;
+ border-radius:15px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0001;
 }
-
-header p {
-  margin-top: 7px;
-  color: #c9dcff;
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccd5e0;
+ border-radius:9px;
+ margin:8px 0;
+ font-size:16px;
 }
-
-.container {
-  max-width: 500px;
-  margin: 45px auto;
-  padding: 20px;
+.password-box{
+ display:flex;
+ gap:5px;
 }
-
-.panel {
-  background: white;
-  padding: 30px;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px #071b5215;
+.password-box button{
+ width:55px;
+ margin:8px 0;
 }
-
-h2 {
-  color: #071b52;
-  margin-bottom: 10px;
+button{
+ background:#10558e;
+ color:white;
+ border:0;
+ padding:13px;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:15px;
 }
-
-.subtitle {
-  color: #69758d;
-  margin-bottom: 25px;
+.main-btn{width:100%;margin-top:10px}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 15px 0 7px;
+.menu button{min-height:75px}
+.hidden{display:none}
+h2{color:#104b82}
+.item{
+ padding:13px;
+ border-bottom:1px solid #eee;
 }
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #cbd4e3;
-  border-radius: 10px;
-  font-size: 15px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #0b3a91;
-}
-
-.password-box {
-  display: flex;
-  border: 1px solid #cbd4e3;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.password-box input {
-  border: none;
-}
-
-.eye {
-  background: white;
-  border: none;
-  padding: 0 15px;
-  font-size: 21px;
-}
-
-.main-btn {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  border: none;
-  border-radius: 10px;
-  background: #0b3a91;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.main-btn:hover {
-  background: #061443;
-}
-
-.error {
-  color: #c43d50;
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-.dashboard {
-  display: none;
-  padding: 20px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  margin: 12px 0;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #071b5210;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8792a7;
-  font-size: 12px;
-}
+small{color:#718096}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🎓 BILIM CAMPUS</h1>
-  <p>International Education Platform</p>
+<h1>🎓 BILIM CAMPUS</h1>
+<p>Bilim sari birinchi qadam!</p>
 </header>
 
-<div class="container" id="loginScreen">
-  <div class="panel">
-    <h2>Xush kelibsiz!</h2>
-    <p class="subtitle">
-      Shaxsiy kabinetingizga kiring
-    </p>
+<div class="container">
 
-    <label>Foydalanuvchi turi</label>
-    <select id="role">
-      <option value="student">Talaba</option>
-      <option value="teacher">O‘qituvchi</option>
-      <option value="admin">Administrator</option>
-    </select>
+<!-- KIRISH -->
+<div class="card" id="loginPage">
+<h2>Akkauntga kirish</h2>
+<input id="username" placeholder="Login">
 
-    <label>Login</label>
-    <input id="username" placeholder="Loginingiz">
-
-    <label>Parol</label>
-    <div class="password-box">
-      <input id="password" type="password"
-             placeholder="Parolingiz">
-      <button class="eye" id="togglePassword"
-              type="button">👁</button>
-    </div>
-
-    <button class="main-btn" id="loginBtn">
-      Kirish
-    </button>
-
-    <div class="error" id="loginError"></div>
-  </div>
+<div class="password-box">
+<input id="password" type="password" placeholder="Parol">
+<button type="button" onclick="togglePassword('password',this)">👁</button>
 </div>
 
-<div class="dashboard" id="dashboard">
-  <div class="card">
-    <h2>Bilim Campus</h2>
-    <p id="userName"></p>
-    <button class="main-btn" id="logoutBtn">
-      Chiqish
-    </button>
-  </div>
+<button class="main-btn" onclick="login()">Kirish</button>
+<p id="error" style="color:red"></p>
+<small>Demo login: talaba01</small><br>
+<small>Demo parol: Bilim2026</small>
 </div>
 
-<footer>
-  © 2026 Bilim Campus
-</footer>
-</body>
-</html>
+<!-- BOSH SAHIFA -->
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome">Xush kelibsiz!</h2>
+<p>Bilim Campus shaxsiy kabineti</p>
+</div>
 
-<style>
-:root {
-  --primary: #0f4c81;
-  --dark: #092d4e;
-  --light: #f1f6fc;
-  --white: #ffffff;
-  --green: #159765;
-  --gold: #f0b429;
-}
+<div class="menu">
+<button onclick="showPage('grades')">📚 Baholar</button>
+<button onclick="showPage('schedule')">📅 Jadval</button>
+<button onclick="showPage('tasks')">📝 Vazifalar</button>
+<button onclick="showPage('attendance')">✅ Davomat</button>
+<button onclick="showPage('ranking')">🏆 Reyting</button>
+<button onclick="showPage('payment')">💳 To‘lov</button>
+</div>
 
-* {
-  box-sizing: border-box;
-}
+<div class="card" id="content">
+<h2>🏫 Bosh sahifa</h2>
+<p>Kerakli bo‘limni tanlang.</p>
+</div>
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: #24364b;
-}
-
-header {
-  background: linear-gradient(135deg, #092d4e, #1474b8);
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 28px;
-}
-
-header p {
-  margin-bottom: 0;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 16px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 15px #00000012;
-}
-
-button {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 13px 18px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-button:hover {
-  background: var(--dark);
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccd6e2;
-  border-radius: 9px;
-  margin: 8px 0 15px;
-  font-size: 15px;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-}
-
-.menu button {
-  min-height: 75px;
-}
-
-.hidden {
-  display: none;
-}
-
-.info {
-  background: #eaf3fc;
-  padding: 15px;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-td, th {
-  padding: 12px;
-  border-bottom: 1px solid #e0e6ed;
-  text-align: left;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #718096;
-}
-
-@media (max-width: 500px) {
-  .container {
-    padding: 10px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-}
-</style>
+<button class="main-btn" onclick="logout()">Chiqish</button>
+</div>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
 
-function togglePassword() {
-  const p = $("password");
-  const eye = $("eyeBtn");
-
-  if (p.type === "password") {
-    p.type = "text";
-    eye.textContent = "🙈";
-  } else {
-    p.type = "password";
-    eye.textContent = "👁";
-  }
+function togglePassword(id,btn){
+ const p=$(id);
+ if(p.type==="password"){
+  p.type="text";
+  btn.textContent="🙈";
+ }else{
+  p.type="password";
+  btn.textContent="👁";
+ }
 }
 
-function login() {
-  const username = $("username").value.trim();
-  const password = $("password").value;
-  const role = $("role").value;
+function login(){
+ const user=$("username").value.trim();
+ const pass=$("password").value;
 
-  if (!username || !password) {
-    $("error").textContent = "Barcha maydonlarni to‘ldiring!";
-    return;
-  }
-
-  if (username === "talaba01" && password === "Bilim2026") {
-    $("login").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("welcome").textContent = username + " | " + role;
-    $("error").textContent = "";
-  } else {
-    $("error").textContent = "Login yoki parol noto‘g‘ri!";
-  }
+ if(user==="talaba01" && pass==="Bilim2026"){
+  $("loginPage").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent="Xush kelibsiz, "+user+"!";
+  $("error").textContent="";
+ }else{
+  $("error").textContent="Login yoki parol noto‘g‘ri!";
+ }
 }
 
-function logout() {
-  $("dashboard").classList.add("hidden");
-  $("login").classList.remove("hidden");
-  $("username").value = "";
-  $("password").value = "";
+function logout(){
+ $("dashboard").classList.add("hidden");
+ $("loginPage").classList.remove("hidden");
+ $("password").value="";
 }
 
-const pages = {
-  grades: `
-    <h2>📊 Baholar</h2>
-    <p>Baholaringiz shu yerda ko‘rinadi.</p>
-  `,
-  schedule: `
-    <h2>📅 Dars jadvali</h2>
-    <p>Dars jadvalingiz shu yerda ko‘rinadi.</p>
-  `,
-  tasks: `
-    <h2>📝 Uy vazifalari</h2>
-    <p>Uy vazifalaringiz shu yerda ko‘rinadi.</p>
-  `,
-  attendance: `
-    <h2>✅ Davomat</h2>
-    <p>Davomat ma’lumotlari shu yerda ko‘rinadi.</p>
-  `,
-  ranking: `
-    <h2>🏆 Reyting</h2>
-    <p>O‘z sinfingiz va parallel sinflar orasidagi o‘rningiz.</p>
-  `,
-  payment: `
-    <h2>💳 To‘lovlar</h2>
-    <div class="info">
-      <h3>Yillik obuna</h3>
-      <h2>5 000 so‘m</h2>
-    </div>
-    <div class="info">
-      <h3>Reyting tizimi</h3>
-      <h2>60 000 so‘m</h2>
-    </div>
-    <p>To‘lovlar hozircha demo rejimida.</p>
-  `
-};
-
-function showPage(name) {
-  $("pageContent").innerHTML = pages[name] || "Bo‘lim topilmadi.";
-  $("page").classList.remove("hidden");
-}
-
-function back() {
-  $("page").classList.add("hidden");
+function showPage(page){
+ const c=$("content");
+ const pages={
+ grades:`
+ <h2>📚 Baholar</h2>
+ <div class="item">Matematika — 5</div>
+ <div class="item">Ona tili — 5</div>
+ <div class="item">Biologiya — 5</div>
+ <div class="item">Tarix — 5</div>
+ <div class="item">Ingliz tili — 4</div>
+ <h3>O‘rtacha baho: 4.8</h3>`,
+ schedule:`
+ <h2>📅 Dars jadvali</h2>
+ <div class="item">1. Matematika</div>
+ <div class="item">2. Ona tili</div>
+ <div class="item">3. Tarix</div>
+ <div class="item">4. Biologiya</div>`,
+ tasks:`
+ <h2>📝 Vazifalar</h2>
+ <div class="item">Matematika — uy vazifasi</div>
+ <div class="item">Biologiya — mavzuni takrorlash</div>
+ <div class="item">Tarix — konspekt</div>`,
+ attendance:`
+ <h2>✅ Davomat</h2>
+ <div class="item">Kelgan kunlar: —</div>
+ <div class="item">Qoldirilgan darslar: —</div>`,
+ ranking:`
+ <h2>🏆 Reyting</h2>
+ <div class="item">O‘z sinfing orasidagi o‘rning: —</div>
+ <div class="item">Parallel sinflar orasidagi o‘rning: —</div>
+ <small>Reyting ma’lumotlari tizimga ulanganda ko‘rinadi.</small>`,
+ payment:`
+ <h2>💳 To‘lov</h2>
+ <div class="item">Yillik to‘lov: 60 000 so‘m</div>
+ <div class="item">To‘lov holati: Tekshirilmagan</div>
+ <small>To‘lovni tasdiqlash uchun haqiqiy to‘lov tizimi ulanishi kerak.</small>`
+ };
+ c.innerHTML=pages[page]||"";
 }
 </script>
+</body>
+</html>
+
 
 
 
